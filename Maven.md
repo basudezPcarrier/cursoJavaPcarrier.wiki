@@ -41,7 +41,7 @@ Para compilar:
         + default (no se puede utilizar directamente): esta compuesto por 24 fases, alguna de las más interesantes son:
           - validate (mira que todo lo que necesita está disponible y la conf correcta)
           - compile compila código fuente 
-          - test:ejecuta los testero
+          - test:ejecuta los testeos ---> parece que con que la clase empiece o termine con test la ejecuta 
           - package: genera el formato destino (jar, war, zip...)
           - verify: comprueba que lo generado este bien
           - install: mete lo generado en el repositorio local (en nuestro caso era lo teníamos en c:/.m2/repository/ ...el nombre de mi paquete (lo que pusimos en el groupId al crear el projecto) / + una carpeta por cada version / + )
@@ -59,8 +59,13 @@ Para modularizar se crea un proyecto padre que devuelve un pom.xml que gestionar
 Sirve por ejemplo para controlar propiedades, dependencias, librerias... Poniéndolas en el padre, basta con actualizarlo en el padre para que se actualicen los hijo automaticamente.
 
 Como ejemplo:
-en clase creamos un proyecto padre
-creamos un modulo maven, al crearlo pregunta cual es el parent y le indicamos el proyecto padre
-con eso crea un nuevo projecto maven y lo linka con el padre
-En el pom del parent se refleja el hijo
-en el pom del hijo, se refleja el padre. Mantiene muchas cosas al margen (p.e. en nuestro caso le indicaremos al hijo que no utilice el junit version blablabla -la que tiene- sino que utilizaremos la )
+  * en clase creamos un proyecto padre
+  * creamos un modulo maven, con la clase Cliente
+      al crearlo pregunta cual es el parent y le indicamos el proyecto padre
+      con eso crea un nuevo projecto maven y lo linka con el padre
+  * En el pom del parent se refleja el hijo
+  * en el pom del hijo, se refleja el padre
+      Mantiene muchas cosas al margen (p.e. en nuestro caso le indicaremos al hijo que no utilice el junit version blablabla -la que tiene- sino que utilizaremos la propiedad). 
+      Solo hace falta indicar el groupId y la version en la parte donde indicamos el parent. En la parte del hijo podemos quitar las dos cosas y dejar solamente el artifactId (si las dejamos, nos dirá que están duplicados)
+  * hemos creado otro modulo para la consola (hacemos lo mismo que en el otro)
+      Editamos el pom para hacer los mismos cambios que en el otro (asegurarnos que en el parent apunta donde debe, y eliminar el tema del groupId y la version)
