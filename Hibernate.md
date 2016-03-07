@@ -1,0 +1,79 @@
+# Instalación
+
+Instalar el plugin de Hibernate para Eclipse:
+
+En help / install new software / add 
+  * metemos: http://download.jboss.org/jbosstools/updates/stable/
+  * instalamos: jboss application development
+
+Dependencias:
+
+`	<dependency>`
+	    `<groupId>org.hibernate</groupId>`
+	    `<artifactId>hibernate-core</artifactId>`
+	    `<version>${hibernate.version}</version>`
+	`</dependency>    `
+
+	`<dependency>`
+	    `<groupId>org.hibernate</groupId>`
+	    `<artifactId>hibernate-java8</artifactId>`
+	    `<version>${hibernate.version}</version>`
+	`</dependency> `
+
+
+`  	<repository>`
+  		`<id>repositorio.jboss.org</id>`
+  		`<name>Hibernate</name>`
+  		`<url>https://repository.jboss.org/nexus/content/repositories/public</url>`
+  	`</repository>`
+
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.moven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>${maven.compiler.version}</version>
+        <configuration>
+          <source>${java.version}</source>
+          <target>${java.version}</target>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+# Fichero de configuracion 
+
+El fich de conf se pone en  src/main/resources/hibernate.cfg.xml --> hacemos new / other / hibernate configuration file 
+
+Hay que cambiar la url de la parte del dtd:  http://hibernate.org/dtd/hibernate-configuration-3.0.dtd
+
+Si queremes hacer cosas desde hibernate hacia la base de dato o generar las clases desde la bbdd hay que crear un src/main/resources/hibernate.reveng.xml de la misma forma
+
+Antes del hibernate.reveng.xml  hay que crear la consola (igual, new / others / hibernate console). En general vendrá todo relleno adecuadamente salvo la conf de la bbdd (usar la que habíamos configurado anteriormente, no la que poner de hibernate)
+
+Para ver lo que ha hecho, hay que abrir la perspectiva de hibernate
+
+[En mi caso, me ha creado 3, dos hecho con el new / others / hibernate console y otro que he hecho con el +] OJO!! el esquema debe ir en mayúsculas (no sé si porque el nuestro estaba en mayuscula o porque hay que hacerlo así)
+
+Al crear el reveng.xml, se nos pide seleccionar la consola, y a partir de ahí carga las tablas de la bbdd según la conf de la consola. En nuestro caso eran cliente y pedido
+
+Editamos para que nuestros campos gecha los tome como LocalDate
+
+`  <type-mapping>`
+    `<sql-type jdbc-type="DATE" hibernate-type="java.time.LocalDate" length="7" not-null="true">`
+    `</sql-type>`
+  `</type-mapping`>`
+
+Por cada POJO: src/main/resources/hibernate.hmb.xml (cuando pongamos las anotaciones, no hará falta) --> un POJO es lo que a JPA las entidades de persistencia 
+  
+  Esto se crea en el boton de run de hibernate con el hibernate code generation configurations
+
+  En la conf le decimos que utilice Java 5 y seleccionamos 
+    * los POJO (Domain code.java) 
+    * los ficheros de mapeo (hibernate xml mapping)
+    * los archivos de configuracion (hibernate xml coniguration)
+
+Los ficheros xml que ha generado, hay que moverlos a su sitio adecuado: 
+  * creamos en el src / main / resources la misma estructura de carpeta de antes (en nuestro caso, dentro de ese resources, creamos com / wpsnetwork / entidades que es la ruta que indica que el fichero de configuracion --> com/wpsnetwork/entidades/Cliente.hbm.xml" )
+  * movemos tambien el hibernate.cfg.xml machacando el original con el nuevo
