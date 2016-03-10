@@ -13,3 +13,10 @@ Crear un editor de texto en java:
 
 Libros para certificación
 * OCA: Oracle Certified Associate Java SE 8 Programmer I Study Guide: Exam 1Z0-808
+
+Crear servicios restfull
+* http://www.odata.org/
+* http://services.odata.org/V3/OData/OData.svc/
+
+Json: ver json formateado
+* https://jsonformatter.curiousconcept.com/
