@@ -130,3 +130,52 @@ Las anotaciones se ponen:
 	`````@GeneratedValue(strategy=GenerationType.SEQUENCE , generator = "cliente_seq")`````
 	`````@SequenceGenerator(name="cliente_seq", sequenceName="CLIENTE_ID_SEQ")`````
 	`````@Column(name="ID")````` 
+    
+    para los links entre tablas (las famosas listas de los repositorios DTO): aqui un par de ejemplos
+
+`	@OneToMany(fetch = FetchType.LAZY`
+			 `, mappedBy="cliente"`
+			 `, cascade={CascadeType.PERSIST, CascadeType.REMOVE}`
+			 `)`
+
+`       @ManyToOne(fetch=FetchType.EAGER)`
+`       @JoinColumn(name="IDCLIENTE", nullable=false)`
+
+# Configurar hibernate con log4j2
+
+Añadimos al pom.xml las dependencias de core y api
+
+
+`    <dependency>`
+      `<groupId>org.apache.logging.log4j</groupId>`
+      `<artifactId>log4j-api</artifactId>`
+      `<version>2.5</version>`
+    `</dependency>`
+
+    `<dependency>`
+      `<groupId>org.apache.logging.log4j</groupId>`
+      `<artifactId>log4j-core</artifactId>`
+      `<version>2.5</version>`
+    `</dependency>`
+
+, hay que añadir el fichero de configuracion del log4j log4j2.xml en el src / main / resources (en nuestro ejemplo lo cogimos de cuando vimos log4j2 )
+
+y por ultimo, para indicarle a hibernate el tipo de login que debe utilizar , en nuestra aplicación de consola añadimos al principio
+
+`    System.setProperty("org.jboss.logging.provider", "log4j2") ;`
+
+# Relaciones
+
+veremos un ejemplo unidireccionales y bidireccionales, independientemente que sean 1:1 , 1:n o m:n
+
+En nuestro ejemplo:
+   
+    Tabla personas
+    Tabla direcciones
+
+    Relación direcciones:personas será 1:1 
+
+    Supongamos que trabajamos con personas y con la persona, queremos obtener la dirección. No queremos por ejemplo tener una dirección y obtener la persona de esa dirección.  -->>  relacion unidireccional persona -> direccion
+
+    En el ejmplo, hemos borrado de direccion cualquier referencia personas que me habia creado hibernate por ing inversa
+
