@@ -13,7 +13,7 @@ Se puede cambiar configuracion en preferences / maven
 
 OJO!! Maven necesita un JDK, asi que en preferences / java / isntalled JRE hay que asegurarse que tenemos puesto el jdk por defecto. Si no viene, le damos a add / standard VM / y en JRE directory buscar el directorio del jdk (en archivos de programas o program files -depende de la instalacion-)
 
-Para empezar:
+### Para empezar:
   * nuevo projecto Maven
     * al pedir el arquetipo, seleccionar el quick start
     * al pedir el group id, poner el dominio de la empresa
@@ -33,7 +33,7 @@ Damos a finalizar... y empieza a crear el proyecto (tarda un poco) y la estructu
     * test: cuando vamos a hacer teste
   * runtime: cuando se va a ejecutar
 
-Para compilar:
+### Para compilar:
   * boton derecho encima del proyecto / run as: hay sale otra venta y necesitamos poner algunas cosas:
     * goals: se ponen ciclos y/o fases separadas por espacios (en general, podremos clean e install)
       * Ciclos (hay tres ciclos pondremos el clean)
@@ -50,7 +50,7 @@ Para compilar:
         + site: genera documento html con la info del proyecto
 
 
-## Modularizar
+### Modularizar
 
 Maven también sirve para modularizar: p.e. tener un proyecto que tira de varias librerias que a su vez tiran de otras librerias. Maven se encarga también de gestionar esas dependencias.
 
@@ -69,3 +69,5 @@ Como ejemplo:
       Solo hace falta indicar el groupId y la version en la parte donde indicamos el parent. En la parte del hijo podemos quitar las dos cosas y dejar solamente el artifactId (si las dejamos, nos dirá que están duplicados)
   * hemos creado otro modulo para la consola (hacemos lo mismo que en el otro)
       Editamos el pom para hacer los mismos cambios que en el otro (asegurarnos que en el parent apunta donde debe, y eliminar el tema del groupId y la version)
+
+
