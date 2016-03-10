@@ -42,11 +42,16 @@ Dependencias:
     </plugins>
   </build>
 
-# Fichero de configuracion 
+## Fichero de configuracion 
 
 El fich de conf se pone en  src/main/resources/hibernate.cfg.xml --> hacemos new / other / hibernate configuration file 
 
 Hay que cambiar la url de la parte del dtd:  http://hibernate.org/dtd/hibernate-configuration-3.0.dtd
+
+Para ver los sql, añadir las sigueintes propiedades al hibernate.cfg.xml 
+
+`        <property name="show_sql">true</property>`
+        `<property name="format_sql">true</property>`
 
 Si queremes hacer cosas desde hibernate hacia la base de dato o generar las clases desde la bbdd hay que crear un src/main/resources/hibernate.reveng.xml de la misma forma
 
@@ -54,7 +59,7 @@ Antes del hibernate.reveng.xml  hay que crear la consola (igual, new / others / 
 
 Para ver lo que ha hecho, hay que abrir la perspectiva de hibernate
 
-[En mi caso, me ha creado 3, dos hecho con el new / others / hibernate console y otro que he hecho con el +] OJO!! el esquema debe ir en mayúsculas (no sé si porque el nuestro estaba en mayuscula o porque hay que hacerlo así)
+(En mi caso, me ha creado 3, dos hecho con el new / others / hibernate console y otro que he hecho con el + ) OJO!! el esquema debe ir en mayúsculas (no sé si porque el nuestro estaba en mayuscula o porque hay que hacerlo así)
 
 Al crear el reveng.xml, se nos pide seleccionar la consola, y a partir de ahí carga las tablas de la bbdd según la conf de la consola. En nuestro caso eran cliente y pedido
 
@@ -74,6 +79,54 @@ Por cada POJO: src/main/resources/hibernate.hmb.xml (cuando pongamos las anotaci
     * los ficheros de mapeo (hibernate xml mapping)
     * los archivos de configuracion (hibernate xml coniguration)
 
+Para hacer el cascade en la entidades de la bbdd, hay que ir a cada *.hbm.xml que nos interese e indicar en la parte del set el tipo de cascade (si no queremos nada, no ponemos nada del cascade)
+
+`<set name="pedidos" table="PEDIDO" inverse="true" lazy="true" fetch="select" cascade="persist">`
+
+si queremos que el cascade lo haga en otro tipo de operaciones, se añaden al cascade -> cascade="persist,delete,merge"
+
 Los ficheros xml que ha generado, hay que moverlos a su sitio adecuado: 
-  * creamos en el src / main / resources la misma estructura de carpeta de antes (en nuestro caso, dentro de ese resources, creamos com / wpsnetwork / entidades que es la ruta que indica que el fichero de configuracion --> com/wpsnetwork/entidades/Cliente.hbm.xml" )
-  * movemos tambien el hibernate.cfg.xml machacando el original con el nuevo
+  * creamos en el src / main / resources la misma estructura de carpeta de antes (en nuestro caso, dentro de ese resources, creamos las carpetas com / wpsnetwork / entidades que es la ruta que indica que el fichero de configuracion --> com/wpsnetwork/entidades/Cliente.hbm.xml" ) y ponemos en esa ruta los *.hbm.xml
+  * movemos tambien el hibernate.cfg.xml a src / main / resources machacando el original con el nuevo
+
+Si utilizamos anotaciones, no hacen falta los *hbm.xml pero tenemos que cambiar en el hibernate.cfg.xml  y añadir
+
+`````        <mapping class="com.wpsnetwork.entidades.Pedido" />`````
+`````        <mapping class="com.wpsnetwork.entidades.Cliente" />`````
+
+# como arranacar hibernate
+
+Hay que crear una clase para arrancar hibernate y otra para parar
+
+En nuestro caso, la creamos en el paquete consola (luego la reutilizaremos en otros proyectos futuros del training).
+
+En nuestra aplicacion de consola, hacemos
+
+# # Operaciones básicas
+  * persist() --> inserta 
+  * save() --> inserta (igual que el persist, pero menos común)
+  * saveOrUpdate --> hace un insert o un update, equivale al merge
+  * merge --> updatea (según jma parece que no hace el insert cuando no existe la entidad)
+  * delete --> borrar
+
+
+# Ejemplo de anotaciones
+
+Vamos a utilizar secuencias. Para eso hay que añadir al fichero de coniguracion del hibernate lo siguiente
+
+`````        <property name="hibernate.jdbc.use_get_generated_keys">true</property>`````
+
+Las anotaciones se ponen:
+
+  * al inicio de la clase para indicar la entidad y la tabla
+      @ Entity
+      @ Table(name="el nombre de mi tabla")
+  
+  * en los getters
+
+    por ejemplo, para el id de la tabla pondría algo así
+
+	`````@Id`````
+	`````@GeneratedValue(strategy=GenerationType.SEQUENCE , generator = "cliente_seq")`````
+	`````@SequenceGenerator(name="cliente_seq", sequenceName="CLIENTE_ID_SEQ")`````
+	`````@Column(name="ID")````` 
