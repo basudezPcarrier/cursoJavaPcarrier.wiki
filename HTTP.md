@@ -112,3 +112,46 @@ En nuestro ejemplo, hemos creado un index.hmtl que llama a un jsp mediante un $.
 
 En un segundo ejemplo, hemos creado un form para enviarlo a ese mismo jsp y utilizamos una llamada $.ajax La funcionalidad es la misma que antes, pero si miramos el depurador, veremos que nuestro hora.jsp además de darnos la hora, devuelve un valor que le hemos puesto.
 
+# Servelts
+
+el usuario genera una petición al navegador y hace una petición al servidor. El servidor busca que servlet es que el corresponde a esa petición, pasa la petición al servlet y devuelve la respuesta al usuario. Por tanto es el servidor el que se encarga de crear y destruir el servlet, y no significa necesariamente que cree un servlet por cada petición, puede reutilizarlos.
+
+el servlet en el fondo es una clase java. Se puede crear con XML o con Anotaciones.
+
+Hay que crear una carpeta java en el src/main con tipo web / servlet. Cuando lo creamos, nos va a pedir varias cosas: 
+  * contra que url vamos a mapear el servlet. En nuestro caso hemos puesto dos ( /a y /contenidojava/*). Cuando pongamos nuestra ruta + /a nos abrirá el servlet y cuando pongamos nuestra ruta + /contenido/java/cualquierCosa también
+  * interfaces , modificadores y  métodos (nosotros no hemos puesto ningno más salvo los marcados por defecto)
+
+Al crearlo, en el fichero web.xml se me han añadido cada una de las rutas con las que hemos mapeado. 
+
+* Poner un parametro inicial al servlet : hay que ponerlo en el web.xml dentro de la etiqueta servlet
+
+`  <servlet>`
+  	`<servlet-name>servlet1</servlet-name>`
+  	`<servlet-class>com.wpsnetwork.servlets.servlet1</servlet-class>`
+  `</servlet>`
+
+y dejarlo como
+
+`  <servlet>`
+  	`<servlet-name>servlet1</servlet-name>`
+  	`<servlet-class>com.wpsnetwork.servlets.servlet1</servlet-class>`
+  	
+  	`<init-param>`
+		`<param-name>parametro</param-name>`
+		`<param-value>Valor del parametro</param-value>  	`
+  	`</init-param>`
+  	
+  `</servlet>`
+
+Luego en el servlet puedo recuperar ese valor añadiendo al servlet1.java como 
+
+`	@Override`
+	`public void init( ServletConfig config) throws ServletException {`
+		`// TODO Auto-generated method stub`
+		`super.init( config );`
+		
+		`initParam = config.getInitParameter("parametro") ;`
+	`}`
+
+donde initParam es una vairable local de la clase y el metodo init lo hemos traido del genericServlet
