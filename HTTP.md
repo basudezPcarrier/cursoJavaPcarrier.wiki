@@ -55,6 +55,8 @@ Una vez esté marcado el objeto, podemos utilizar los estilos definidos para eso
 
 OJO! son estandar pero los valores a veces funciona de 
 
+OJO!! con F12 aparece el depurador web en todos los navegadorews
+
 # Javascript
 
   * es estandar entre los navegadores
@@ -77,4 +79,36 @@ for (var dia of diasSemana) {
 funciones
 
 function nombreFunction 
+
 # JQuery
+
+es una libreria de google para simplificar el uso de java script.
+podemos descargarla y añadirla a nuestro projeyecto o utilizar CDN (la libreria estará en otro servidor, no la descargaremos)
+
+Para utilizar CDN, vamos a http://jquery.com/download/ y buscamos "Using jQuery with a CDN" y ahí viene la linea de código a poner para empezar.
+
+Para los ejemplos que hacemos usamos el arquetype webapp
+
+
+con $.  --> accede a las funciones JQuery. 
+
+Por ejemplo, con ajax, sería: 
+$.ajax( {
+  url: servcio al que queremos acceder
+  data: parametros de la aplicacion entre llaves (tipo Json)
+  type: tipo de peticion (get, post...)
+  dataType: tipo de respuesta
+  success: funcion (datos respuesta) y  lo que queremos hacer con esos datos
+})
+
+Otros ejemplos sería: 
+  $.get  --> especial get
+  $.getJson --> especial get que devuelve un Json
+  $.post --> especial post
+
+Con Ajax, se pueden hacer "refrescos" en la ventana sin el que el ususario lo note (cambiamos cosas pero no "recargamos")
+
+En nuestro ejemplo, hemos creado un index.hmtl que llama a un jsp mediante un $.get, ese hora.jsp (que asi lo hemos llamado) utiliza el java.util.Date() para devolver la hora. Metiendo un window.setTimmer conseguimos que llame a ese jsp 
+
+En un segundo ejemplo, hemos creado un form para enviarlo a ese mismo jsp y utilizamos una llamada $.ajax La funcionalidad es la misma que antes, pero si miramos el depurador, veremos que nuestro hora.jsp además de darnos la hora, devuelve un valor que le hemos puesto.
+
