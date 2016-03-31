@@ -155,3 +155,29 @@ Luego en el servlet puedo recuperar ese valor añadiendo al servlet1.java como
 	`}`
 
 donde initParam es una vairable local de la clase y el metodo init lo hemos traido del genericServlet
+
+# Cookies y almacenamiento local
+
+Sobre almacenamiento local, tenemos dos tipos:
+  * localStorage
+     - perdura aunque cerremos el navegador
+  * sessionStorage
+      - se pierde cuando se cierra el navegador
+
+Los dos, al ser locales, sólo se pueden acceder por javascript
+
+# Filtros
+
+peticion ----> Filtro 1 ----> filtro 2 ----> ....... > servlet
+                        \
+                         \
+                          \
+                           \
+                            html (otra pagina)
+
+
+# JINDI y datasource en el servidor web
+
+Pasos:
+  crear la carpeta META-INF en el webapp (a la misma altaura del WEB-INF) --> es una carpeta "reservada" igual que el WEB-INF
+  crear dentro un archivo context.xml  --> es un fichero concreto especial
