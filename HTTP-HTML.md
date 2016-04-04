@@ -181,3 +181,26 @@ peticion ----> Filtro 1 ----> filtro 2 ----> ....... > servlet
 Pasos:
   crear la carpeta META-INF en el webapp (a la misma altaura del WEB-INF) --> es una carpeta "reservada" igual que el WEB-INF
   crear dentro un archivo context.xml  --> es un fichero concreto especial
+  
+  se leerá con el InitialContext ctx = new InitialContext();
+
+
+PAra crear un DataSource en el servidor en tiempo de ejecucion en el servidor --> vamos a hacerlo con una bbdd.  
+
+En http://tomcat.apache.org/tomcat-8.0-doc/jndi-datasource-examples-howto.html#Oracle_8i,_9i_&_10g hay un ejemplo de los ficheros que hay que tocar en nuestro projecto para tomcat 8 y bbdd oracle
+
+	<resource 
+		name="bd/datasource" --> nombre del data source
+		type="javax.sql.DataSource" --> clase que vamos a utilizar para el datasource
+		auth="Container" --> quien se conecta al datasource (Container significa que será el servidor)
+		url="jdbc:oracle:thin:@localhost:1521:pcarrier" --> url de la bbdd
+		driverClassName="oracle.jdbc.OracleDriver" --> 
+		user="wps" 
+		password="usuario"
+		maxActive="10"
+		maxIdle="5"
+		maxWait="1000"
+		>
+	</resource>
+
+
